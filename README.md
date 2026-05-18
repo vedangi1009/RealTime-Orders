@@ -1,8 +1,8 @@
 # 📦 Realtime Orders Dashboard
 
-A realtime order tracking dashboard built using Node.js, Express, PostgreSQL, Socket.IO, and PostgreSQL LISTEN/NOTIFY triggers.
+A realtime database synchronization system built using Node.js, PostgreSQL, and Socket.IO.
 
-This project demonstrates an event-driven backend architecture where database changes are propagated to connected clients instantly without requiring page refreshes.
+The system automatically propagates database changes to connected clients in real time using PostgreSQL LISTEN/NOTIFY and WebSockets, without relying on frequent polling.
 
 ---
 
@@ -219,6 +219,23 @@ The Node.js backend listens for these notifications and broadcasts updates to al
 
 ---
 
+# 🧠 Design Decisions
+
+- PostgreSQL triggers were used to automatically detect INSERT, UPDATE, and DELETE operations.
+- Socket.IO was used for realtime bidirectional communication with clients.
+- Backend logic was modularized into separate database, listener, and server components for maintainability.
+- The frontend maintains synchronized state using realtime websocket events.
+
+---
+
+# ⚙️ Why LISTEN / NOTIFY?
+
+PostgreSQL LISTEN / NOTIFY was chosen because it provides an efficient event-driven mechanism for propagating database changes without requiring continuous polling from clients.
+
+This approach reduces unnecessary database load and enables low-latency realtime communication between the database, backend server, and connected clients.
+
+---
+
 # 📈 Scalability Considerations
 
 The architecture is designed to be modular and scalable:
@@ -242,6 +259,8 @@ Potential future improvements:
 # 📷 Dashboard Preview
 
 ![Dashboard Preview](dashboard.png)
+
+---
 
 # 👨‍💻 Author
 
