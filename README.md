@@ -239,6 +239,10 @@ Potential future improvements:
 
 ---
 
+# 📷 Dashboard Preview
+
+![Dashboard Preview](dashboard.png)
+
 # 👨‍💻 Author
 
 Vedangi
